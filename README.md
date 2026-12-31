@@ -25,8 +25,6 @@ The source is the commit in `EQUIBLES_COMMIT` plus the files in `patches/`:
 
 To build one image locally: `./build.sh web`, `./build.sh mcp` or `./build.sh worker`.
 
-After the very first build, set each package to public once: **Packages > (image) > Package settings > Change visibility**.
-
 ## Updating an installation
 
 1. Stop web, mcp and worker.

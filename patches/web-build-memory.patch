@@ -1,0 +1,15 @@
+diff --git a/src/Equibles.Web/Dockerfile b/src/Equibles.Web/Dockerfile
+index fa68d89..9805235 100644
+--- a/src/Equibles.Web/Dockerfile
++++ b/src/Equibles.Web/Dockerfile
+@@ -20,7 +20,9 @@ RUN npm run build
+ 
+ WORKDIR /src
+ RUN dotnet restore src/Equibles.Web/Equibles.Web.csproj
+-RUN dotnet publish src/Equibles.Web/Equibles.Web.csproj -c Release -o /app/publish --no-restore
++# Less memory: Equibles.Migrations has 93 MB of generated source and needs more than 4 GB otherwise.
++ENV RunAnalyzers=false UseSharedCompilation=false DebugType=none DOTNET_gcServer=0 DOTNET_GCConserveMemory=9 DOTNET_PROCESSOR_COUNT=1
++RUN dotnet publish src/Equibles.Web/Equibles.Web.csproj -c Release -o /app/publish --no-restore -m:1
+ 
+ FROM base AS final
+ RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*

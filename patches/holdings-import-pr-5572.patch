@@ -1,0 +1,12 @@
+diff --git a/src/Equibles.Holdings.HostedService/Services/HoldingsImportService.cs b/src/Equibles.Holdings.HostedService/Services/HoldingsImportService.cs
+index 51ed3256b..1be3992f4 100644
+--- a/src/Equibles.Holdings.HostedService/Services/HoldingsImportService.cs
++++ b/src/Equibles.Holdings.HostedService/Services/HoldingsImportService.cs
+@@ -840,7 +840,6 @@ CancellationToken cancellationToken
+                         )
+                     )
+                     .Select(nativeListing => nativeListing.Ticker)
+-                    .ToList()
+                     .Any(ticker => _workerOptions.TickersToSync.Contains(ticker))
+             );
+         }

@@ -16,7 +16,7 @@ source=$(mktemp -d)
 trap 'rm -rf "$source"' EXIT
 
 git init -q "$source"
-git -C "$source" fetch -q --depth 1 https://github.com/daniel3303/Equibles.git "$commit"
+git -C "$source" fetch -q --depth 1 https://github.com/equibles/Equibles.git "$commit"
 git -C "$source" checkout -q FETCH_HEAD
 
 # Stops the build if a patch no longer applies.
